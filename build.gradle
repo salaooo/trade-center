@@ -10,7 +10,7 @@ description = 'sala service project for Spring Boot'
 
 java {
     toolchain {
-        languageVersion = JavaLanguageVersion.of(8)
+        languageVersion = JavaLanguageVersion.of(11)
     }
 }
 
@@ -38,6 +38,25 @@ dependencies {
     implementation 'com.fasterxml.jackson.core:jackson-databind:2.13.0'
     implementation 'com.fasterxml.jackson.datatype:jackson-datatype-jsr310:2.13.0'
     implementation 'io.minio:minio:8.5.2'
+    
+    // 状态机支持
+    implementation 'org.springframework.statemachine:spring-statemachine-core:3.0.1'
+    
+    // 消息中间件（Kafka）
+    implementation 'org.springframework.kafka:spring-kafka'
+    
+    // JSON Schema验证
+    implementation 'com.networknt:json-schema-validator:1.0.73'
+    
+    // 规则引擎
+    implementation 'org.jeasy:easy-rules-core:4.1.0'
+    implementation 'org.jeasy:easy-rules-mvel:4.1.0'
+    
+    // 分布式锁
+    implementation 'org.redisson:redisson-spring-boot-starter:3.17.6'
+    
+    // 工具类
+    implementation 'cn.hutool:hutool-all:5.8.11'
 }
 
 tasks.named('test') {
